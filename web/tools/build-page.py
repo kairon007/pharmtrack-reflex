@@ -211,9 +211,9 @@ TOKENS = {
         "It works fully offline and your health data never leaves your device."
     ),
     "APP_CATEGORY": "MedicalApplication",
-    "CANONICAL_URL": "https://pharmtrack.app",
+    "CANONICAL_URL": "https://pharmtrack.tunnxo.com",
     # contact
-    "SUPPORT_EMAIL": "support@pharmtrack.app",
+    "SUPPORT_EMAIL": "amit@wedorecover.in",
     "SUPPORT_URL": "/support.html",
     "PRIVACY_URL": "/privacy.html",
     "TERMS_URL": "/terms.html",

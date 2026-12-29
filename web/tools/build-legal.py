@@ -13,10 +13,10 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SUPPORT_EMAIL = "support@pharmtrack.app"
-PRIVACY_EMAIL = "privacy@pharmtrack.app"
-EULA_EMAIL = "creationsapk@gmail.com"
-SITE = "https://pharmtrack.app"
+SUPPORT_EMAIL = "amit@wedorecover.in"
+PRIVACY_EMAIL = "amit@wedorecover.in"
+EULA_EMAIL = "amit@wedorecover.in"
+SITE = "https://pharmtrack.tunnxo.com"
 
 # Each page is (slug, title, lede, [blocks], foot_html)
 # A block is ("h2"|"p"|"ul"|"note", text) — text may contain simple <b>/<a> tags.
@@ -143,7 +143,7 @@ PAGES = [
             ("h2", "17. Contact Information"),
             ("p", "For questions about these terms:"),
             ("ul", "<li>Email: <a href=\"mailto:%s\">%s</a></li>"
-                   "<li>Website: <a href=\"%s\">pharmtrack.app</a></li>" % (SUPPORT_EMAIL, SUPPORT_EMAIL, SITE)),
+                   "<li>Website: <a href=\"%s\">pharmtrack.tunnxo.com</a></li>" % (SUPPORT_EMAIL, SUPPORT_EMAIL, SITE)),
             ("h2", "18. Updates to Terms"),
             ("p", "We may update these terms at any time. Continued use of PharmTrack after changes constitutes acceptance of the new terms."),
         ],
@@ -242,7 +242,7 @@ PAGES = [
             ("h2", "21. Contact Us"),
             ("p", "For questions about this EULA:"),
             ("ul", "<li>Email: <a href=\"mailto:%s\">%s</a></li>"
-                   "<li>Website: <a href=\"%s\">pharmtrack.app</a></li>" % (EULA_EMAIL, EULA_EMAIL, SITE)),
+                   "<li>Website: <a href=\"%s\">pharmtrack.tunnxo.com</a></li>" % (EULA_EMAIL, EULA_EMAIL, SITE)),
             ("h2", "Acknowledgment"),
             ("p", "By downloading and installing PharmTrack, you acknowledge that:"),
             ("ul", "<li>You have read and understood this EULA</li>"
