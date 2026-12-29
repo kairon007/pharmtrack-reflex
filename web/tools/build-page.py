@@ -16,6 +16,7 @@ Run from web/:  python3 tools/build-page.py
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -125,6 +126,9 @@ def build_screenshots():
     The source screenshots live in tools/screenshots/ at 1170 x 2532 — the
     3x size of the 390 x 844 device frame the mockups use. ImageMagick
     produces the 400 / 800 / 1170 webp candidates the page references.
+
+    The derivatives are committed, so a machine without ImageMagick (the
+    GitHub deploy runner) uses those instead. It still fails if one is missing.
     """
     src = os.path.join(ROOT, "tools", "screenshots")
     out = os.path.join(ROOT, "assets", "img")
@@ -133,6 +137,15 @@ def build_screenshots():
     shots = sorted(f for f in os.listdir(src) if f.endswith(".png"))
     if len(shots) != 4:
         sys.exit("expected 4 source screenshots, found %d" % len(shots))
+    if shutil.which("magick") is None:
+        missing = [
+            "%s-%d.webp" % (f[:-4], w) for f in shots for w in (400, 800, 1170)
+            if not os.path.isfile(os.path.join(out, "%s-%d.webp" % (f[:-4], w)))
+        ]
+        if missing:
+            sys.exit("ImageMagick not found and not committed: %s" % ", ".join(missing))
+        print("screenshots: ImageMagick not found, using the committed webp files")
+        return
     for name in shots:
         base = name[:-4]
         for width in (400, 800, 1170):
